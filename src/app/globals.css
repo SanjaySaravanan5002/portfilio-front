@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #030303;
+  --color-foreground: #f4f4f6;
+  --color-obsidian: #030303;
+  --color-card-bg: rgba(10, 10, 12, 0.65);
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-card-border-glow: rgba(99, 102, 241, 0.25);
+  --color-glow-indigo: #6366f1;
+  --color-glow-purple: #a855f7;
+  --color-glow-blue: #3b82f6;
+  
+  --font-sans: 'Outfit', 'Inter', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+:root {
+  --background: #030303;
+  --foreground: #f4f4f6;
+  color-scheme: dark;
+}
+
+/* Custom Reset and Scroll Behavior */
+html, body {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-glow {
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-glow:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Grid & Aurora Backgrounds */
+.grid-bg {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.aurora-glow-1 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+  filter: blur(60px);
+}
+
+.aurora-glow-2 {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, transparent 65%);
+  filter: blur(80px);
+}
+
+/* Terminal Cursor */
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background-color: #f4f4f6;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Certification Card Hover Tilt Simulation */
+.cert-card {
+  perspective: 1000px;
+}
+.cert-card-inner {
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+.cert-card:hover .cert-card-inner {
+  transform: rotateY(10deg) rotateX(10deg);
+}
+
+/* Hide autofill yellow color */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 50px #09090b inset !important;
+  -webkit-text-fill-color: #f4f4f6 !important;
+}
+
+/* Radial layout styles for Skills Ecosystem */
+.skills-orbit-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 550px;
+  width: 100%;
+}
+
+.skills-orbit {
+  position: absolute;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.skills-orbit-1 {
+  width: 200px;
+  height: 200px;
+}
+
+.skills-orbit-2 {
+  width: 380px;
+  height: 380px;
+}
+
+.skills-orbit-3 {
+  width: 540px;
+  height: 540px;
+}
+
+/* Pulse animation */
+@keyframes border-pulse {
+  0%, 100% { border-color: rgba(99, 102, 241, 0.2); }
+  50% { border-color: rgba(168, 85, 247, 0.5); }
+}
+
+.skills-orbit-active {
+  animation: border-pulse 4s infinite ease-in-out;
+}
